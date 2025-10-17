@@ -86,20 +86,19 @@ export default function ConsultationListPage() {
     }
 
     try {
-      const response = await fetch("/api/consultation", {
+      const response = await fetch(`/api/consultation/${consultationId}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ 
-          consultationId,
           userId: session?.user?.id || "system" // Provide user ID for tracking
         }),
       })
 
       const result = await response.json()
 
-      if (response.ok && result.success) {
+      if (response.ok) {
         alert(result.message || "Consultation deleted successfully and products returned to stock!")
         window.location.reload()
       } else {
@@ -239,6 +238,7 @@ export default function ConsultationListPage() {
                   <TableHead>Date & Time</TableHead>
                   <TableHead>Student</TableHead>
                   <TableHead>Diagnosis</TableHead>
+                  <TableHead>Consultant</TableHead>
                   <TableHead>Items</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Actions</TableHead>
@@ -272,6 +272,11 @@ export default function ConsultationListPage() {
                     <TableCell>
                       <div className="max-w-[200px] truncate">
                         {consultation.diagnosis || 'No diagnosis'}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="text-sm">
+                        {consultation.createdByUser?.userName || consultation.createdBy || 'Unknown User'}
                       </div>
                     </TableCell>
                     <TableCell>

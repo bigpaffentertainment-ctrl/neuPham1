@@ -17,7 +17,8 @@ export async function POST(req: NextRequest) {
             symptoms,
             warehouseId, // This is the warehouseCode
             student,
-            doctor // Doctor/staff for tracking
+            doctor, // Doctor/staff for tracking
+            userId // User ID from session for tracking who added the consultation
         } = await req.json();
 
         // Basic validation
@@ -51,6 +52,7 @@ export async function POST(req: NextRequest) {
                     balance: balance || 0,
                     warehousesId: warehouseId, // Foreign key to Warehouses
                     selectedStudentId: student.id,
+                    createdBy: userId || doctor?.id || 'system', // Track who created the consultation
                 }
             });
 
